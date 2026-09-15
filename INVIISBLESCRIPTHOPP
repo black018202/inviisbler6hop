@@ -144,7 +144,7 @@ local isListeningForKey = false
 -- Lógica do botão "-" para esconder/mostrar apenas o conteúdo ou a janela (mantendo funcional)
 minimizeButton.MouseButton1Click:Connect(function()
     isMenuVisible = not isMenuVisible
-    mainFrame.Visible = isMenuVisible -- Nota: se quiser que o menu feche mas deixe um atalho visível, ou ocultar tudo. O frame principal oculta/mostra.
+    mainFrame.Visible = isMenuVisible
 end)
 
 local function startInvisible()
@@ -206,7 +206,8 @@ local function startInvisible()
 
     connection = RunService.Heartbeat:Connect(function()
         if not c or not c.Parent or not humanoid or not hrp0 or not hrp1 then return end
-        humanoid.HipHeight = 3
+        -- Mantém a altura original do personagem para evitar subir ao atravessar
+        humanoid.HipHeight = oldHipHeight or 0
         
         humanoid.UseJumpPower = true
         humanoid.JumpPower = 50
@@ -218,7 +219,8 @@ local function startInvisible()
         end
         hrp0.CFrame = hrp1.CFrame 
         hrp0.Orientation = Vector3.new(90, 0, 0)
-        hrp0.Position = hrp1.Position - Vector3.new(0, hrp0.Size.Y / 2, 0) 
+        -- Corrigido para acompanhar exatamente a posição da parte clonada sem deslocamento vertical forçado
+        hrp0.Position = hrp1.Position
         hrp0.Velocity = hrp1.Velocity
     end)
 end
